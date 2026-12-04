@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Орбита — Клуб любителей Солнечной системы</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          Helvetica, Arial, sans-serif;
+        background-color: #030712;
+        background-image: radial-gradient(
+            circle at 15% 10%,
+            rgba(0, 210, 255, 0.18) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 85% 40%,
+            rgba(0, 102, 255, 0.14) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 50% 85%,
+            rgba(0, 240, 255, 0.1) 0%,
+            transparent 55%
+          );
+        color: #f1f5f9;
+        line-height: 1.65;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Навигация */
+      nav {
+        padding: 24px 0;
+        border-bottom: 1px solid rgba(0, 210, 255, 0.15);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background-color: rgba(3, 7, 18, 0.85);
+      }
+
+      .nav-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .logo {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #ffffff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        letter-spacing: -0.02em;
+        text-shadow: 0 0 12px rgba(0, 210, 255, 0.5);
+      }
+
+      .logo span {
+        color: #00f0ff;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: color 0.2s ease, text-shadow 0.2s ease;
+      }
+
+      .nav-links a:hover {
+        color: #00f0ff;
+        text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+      }
+
+      /* Шапка */
+      header {
+        padding: 90px 0 70px;
+        text-align: center;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 7px 16px;
+        margin-bottom: 24px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #00f0ff;
+        background-color: rgba(0, 240, 255, 0.1);
+        border: 1px solid rgba(0, 240, 255, 0.35);
+        border-radius: 999px;
+        box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+      }
+
+      h1 {
+        font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.12;
+        margin-bottom: 22px;
+        background: linear-gradient(
+          135deg,
+          #ffffff 20%,
+          #60a5fa 60%,
+          #00f0ff 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 25px rgba(0, 210, 255, 0.25));
+      }
+
+      .slogan {
+        font-size: clamp(1.1rem, 2vw, 1.35rem);
+        color: #94a3b8;
+        max-width: 680px;
+        margin: 0 auto 36px;
+      }
+
+      .hero-actions {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 14px 28px;
+        border-radius: 14px;
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: all 0.25s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #0284c7, #00f0ff);
+        color: #030712;
+        box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 35px rgba(0, 240, 255, 0.7);
+      }
+
+      .btn-secondary {
+        background-color: #0b132b;
+        color: #e2e8f0;
+        border: 1px solid rgba(0, 210, 255, 0.3);
+      }
+
+      .btn-secondary:hover {
+        border-color: #00f0ff;
+        color: #00f0ff;
+        box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+      }
+
+      /* Основной контент */
+      main {
+        flex: 1;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .section-header {
+        text-align: center;
+        max-width: 640px;
+        margin: 0 auto 48px;
+      }
+
+      .section-header h2 {
+        font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 12px;
+        letter-spacing: -0.02em;
+        text-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+      }
+
+      .section-header p {
+        color: #94a3b8;
+        font-size: 1.05rem;
+      }
+
+      /* Три основные карточки */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        gap: 28px;
+      }
+
+      .card {
+        background-color: #0b132b;
+        border: 1px solid rgba(0, 210, 255, 0.2);
+        border-radius: 22px;
+        padding: 38px 32px;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.25s ease, border-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: #00f0ff;
+        box-shadow: 0 0 30px rgba(0, 240, 255, 0.3),
+          inset 0 0 15px rgba(0, 240, 255, 0.1);
+      }
+
+      .card-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background-color: rgba(0, 240, 255, 0.12);
+        color: #00f0ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.7rem;
+        margin-bottom: 24px;
+        box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+      }
+
+      .card h3 {
+        font-size: 1.45rem;
+        font-weight: 700;
+        margin-bottom: 14px;
+        color: #ffffff;
+      }
+
+      .card p {
+        color: #94a3b8;
+        font-size: 1rem;
+        margin-bottom: 22px;
+        flex: 1;
+      }
+
+      .card-list {
+        list-style: none;
+        border-top: 1px solid rgba(0, 210, 255, 0.15);
+        padding-top: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card-list li {
+        font-size: 0.92rem;
+        color: #cbd5e1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .card-list li::before {
+        content: '✦';
+        color: #00f0ff;
+        font-size: 0.85rem;
+        text-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
+      }
+
+      /* Планеты Солнечной системы */
+      .planets-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .planet-card {
+        background-color: #0b132b;
+        border: 1px solid rgba(0, 210, 255, 0.2);
+        border-radius: 20px;
+        padding: 26px;
+        transition: border-color 0.25s ease, transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .planet-card:hover {
+        border-color: #00f0ff;
+        transform: translateY(-4px);
+        box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
+      }
+
+      .planet-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      .planet-dot {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+      }
+
+      .mercury {
+        background: radial-gradient(circle at 30% 30%, #e2e8f0, #475569);
+      }
+      .venus {
+        background: radial-gradient(circle at 30% 30%, #fde68a, #d97706);
+      }
+      .earth {
+        background: radial-gradient(
+          circle at 30% 30%,
+          #38bdf8,
+          #1d4ed8 60%,
+          #00f0ff
+        );
+      }
+      .mars {
+        background: radial-gradient(circle at 30% 30%, #fca5a5, #b91c1c);
+      }
+      .jupiter {
+        background: radial-gradient(circle at 30% 30%, #fed7aa, #c2410c);
+      }
+      .saturn {
+        background: radial-gradient(circle at 30% 30%, #fef08a, #a16207);
+      }
+      .uranus {
+        background: radial-gradient(circle at 30% 30%, #bae6fd, #0284c7);
+      }
+      .neptune {
+        background: radial-gradient(circle at 30% 30%, #93c5fd, #1e3a8a);
+      }
+
+      .planet-top h3 {
+        font-size: 1.2rem;
+        color: #ffffff;
+      }
+
+      .planet-top span {
+        display: block;
+        font-size: 0.8rem;
+        color: #00f0ff;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .planet-card p {
+        color: #94a3b8;
+        font-size: 0.92rem;
+        margin-bottom: 16px;
+      }
+
+      .planet-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.82rem;
+        color: #64748b;
+        border-top: 1px solid rgba(0, 210, 255, 0.15);
+        padding-top: 12px;
+      }
+
+      /* Блок контактов */
+      .contacts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+      }
+
+      .contact-card {
+        background-color: #0b132b;
+        border: 1px solid rgba(0, 210, 255, 0.2);
+        border-radius: 20px;
+        padding: 28px 24px;
+        transition: border-color 0.25s ease, transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .contact-card:hover {
+        border-color: #00f0ff;
+        transform: translateY(-4px);
+        box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
+      }
+
+      .contact-card h3 {
+        font-size: 1.1rem;
+        color: #ffffff;
+        margin-bottom: 8px;
+      }
+
+      .contact-card p {
+        color: #94a3b8;
+        font-size: 0.9rem;
+        margin-bottom: 14px;
+      }
+
+      .contact-link {
+        color: #00f0ff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.02rem;
+        word-break: break-word;
+        text-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+        transition: color 0.2s ease, text-shadow 0.2s ease;
+      }
+
+      .contact-link:hover {
+        color: #ffffff;
+        text-shadow: 0 0 16px rgba(0, 240, 255, 0.9);
+        text-decoration: underline;
+      }
+
+      /* Подвал */
+      footer {
+        border-top: 1px solid rgba(0, 210, 255, 0.2);
+        padding: 48px 0;
+        margin-top: 40px;
+        background-color: #02050c;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+
+      .footer-brand p {
+        color: #64748b;
+        font-size: 0.95rem;
+        margin-top: 6px;
+      }
+
+      .footer-contact {
+        text-align: right;
+      }
+
+      .footer-contact p {
+        color: #94a3b8;
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 20px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+
+      .footer-contact a {
+        color: #00f0ff;
+        text-decoration: none;
+        font-size: 1.05rem;
+        font-weight: 600;
+        text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        transition: color 0.2s ease, text-shadow 0.2s ease;
+      }
+
+      .footer-contact a:hover {
+        color: #ffffff;
+        text-shadow: 0 0 18px rgba(0, 240, 255, 0.9);
+        text-decoration: underline;
+      }
+
+      @media (max-width: 680px) {
+        .footer-contact {
+          text-align: left;
+        }
+        .footer-links {
+          justify-content: flex-start;
+        }
+        header {
+          padding: 60px 0 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="container nav-inner">
+        <a href="#" class="logo">🪐 Орбита<span>.club</span></a>
+        <ul class="nav-links">
+          <li><a href="#services">Направления</a></li>
+          <li><a href="#planets">Планеты</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header>
+      <div class="container">
+        <div class="badge">Астрономическое сообщество</div>
+        <h1>Планеты Солнечной системы на расстоянии взгляда</h1>
+        <p class="slogan">
+          Изучаем миры от раскалённого Меркурия до ледяных окраин Нептуна.
+          Наблюдения в телескопы, живые лекции и выезды под тёмное небо.
+        </p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-primary">Выбрать формат участия</a>
+          <a href="#planets" class="btn btn-secondary">Каталог планет</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Главные 3 карточки -->
+      <section id="services">
+        <div class="container">
+          <div class="section-header">
+            <h2>Чем мы занимаемся</h2>
+            <p>
+              Три основных направления клуба для новичков и опытных наблюдателей
+              ночного неба.
+            </p>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <div class="card-icon">🪐</div>
+              <h3>Обсуждения</h3>
+              <p>
+                Еженедельные клубные встречи, разбор свежих снимков с
+                космических аппаратов и дискуссии о строении атмосфер, колец и
+                спутников планет.
+              </p>
+              <ul class="card-list">
+                <li>Разбор данных миссий NASA и ESA</li>
+                <li>Лекции приглашённых астрофизиков</li>
+                <li>Закрытый чат для участников клуба</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">🔭</div>
+              <h3>Вечерние показы</h3>
+              <p>
+                Выездные наблюдения за городом в ясную погоду: рассматриваем
+                лунные кратеры, облачные пояса Юпитера, кольца Сатурна и
+                полярные шапки Марса.
+              </p>
+              <ul class="card-list">
+                <li>Выезды в зоны без городской засветки</li>
+                <li>Помощь с наведением и настройкой</li>
+                <li>Астрофотография на смартфон и камеру</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">🛰️</div>
+              <h3>Прокат оборудования</h3>
+              <p>
+                Аренда телескопов-рефракторов и рефлекторов, экваториальных
+                монтировок, астрономических биноклей и планетных светофильтров
+                на выходные.
+              </p>
+              <ul class="card-list">
+                <li>Телескопы с апертурой от 90 до 200 мм</li>
+                <li>Инструктаж перед выдачей техники</li>
+                <li>Удобные чехлы для перевозки в авто</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Планеты -->
+      <section id="planets">
+        <div class="container">
+          <div class="section-header">
+            <h2>Восемь миров Солнечной системы</h2>
+            <p>
+              Ключевые объекты наших сезонных наблюдений и тематических лекций.
+            </p>
+          </div>
+
+          <div class="planets-grid">
+            <article class="planet-card">
+              <div class="planet-top">
+                <div class="planet-dot mercury"></div>
+                <div>
+                  <span>1-я от Солнца</span>
+                  <h3>Меркурий</h3>
+                </div>
+              </div>
+              <p>
+                Самая маленькая и быстрая планета с резкими перепадами
+                температур и кратерированной поверхностью.
+              </p>
+              <div class="planet-meta">
+                <span>Спутники: 0</span>
+                <span>Год: 88 суток</span>
+              </div>
+            </article>
+
+            <article class="planet-card">
+              <div class="planet-top">
+                <div class="planet-dot venus"></div>
+                <div>
+                  <span>2-я от Солнца</span>
+                  <h3>Венера</h3>
+                </div>
+              </div>
+              <p>
+                Самая горячая планета с плотной сернокислотной облачностью и
+                ярко выраженными фазами в телескоп.
+              </p>
+              <div class="planet-meta">
+                <span>Спутники: 0</span>
+                <span>Год: 225 суток</span>
+              </div>
+            </article>
+
+            <article class="planet-card">
+              <div class="planet-top">
+                <div class="planet-dot earth"></div>
+                <div>
+                  <span>3-я от Солнца</span>
+                  <h3>Земля</h3>
+                </div>
+              </div>
+              <p>
+                Единственный известный мир с жидкой водой на поверхности,
+                тектоникой плит и плотной кислородной атмосферой.
+              </p>
+              <div class="planet-meta">
+                <span>Спутники: 1</span>
+                <span>Год: 365.25 суток</span>
+              </div>
+            </article>
+
+            <article class="planet-card">
+              <div class="planet-top">
+                <div class="planet-dot mars"></div>
+                <div>
+                  <span>4-я от Солнца</span>
+                  <h3>Марс</h3>
+                </div>
+              </div>
+              <p>
+                Красная планета с высочайшим вулканом Олимп, системой каньонов
+                Маринера и сезонными ледяными шапками.
+              </p>
+              <div class="planet-meta">
+                <span>Спутники: 2</span>
+                <span>Год: 687 суток</span>
+              </div>
+            </article>
+
+            <article class="planet-card">
+              <div class="planet-top">
+                <div class="planet-dot jupiter"></div>
+                <div>
+                  <span>5-я от Солнца</span>
+                  <h3>Юпитер</h3>
+                </div>
+              </div>
+              <p>
+                Крупнейший газовый гигант с Большим Красным Пятном и четырьмя
+                яркими галилеевыми спутниками.
+              </p>
+              <div class="planet-meta">
+                <span>Спутники: 95</span>
+                <span>Год: 11.8 лет</span>
+              </div>
+            </article>
+
+            <article class="planet-card">
+              <div class="planet-top">
+                <div class="planet-dot saturn"></div>
+                <div>
+                  <span>6-я от Солнца</span>
+                  <h3>Сатурн</h3>
+                </div>
+              </div>
+              <p>
+                Жемчужина вечерних показов с эффектной системой ледяных колец и
+                крупнейшим спутником Титаном.
+              </p>
+              <div class="planet-meta">
+                <span>Спутники: 146</span>
+                <span>Год: 29.4 лет</span>
+              </div>
+            </article>
+
+            <article class="planet-card">
+              <div class="planet-top">
+                <div class="planet-dot uranus"></div>
+                <div>
+                  <span>7-я от Солнца</span>
+                  <h3>Уран</h3>
+                </div>
+              </div>
+              <p>
+                Ледяной гигант бирюзового оттенка, вращающийся «на боку» из-за
+                экстремального наклона оси.
+              </p>
+              <div class="planet-meta">
+                <span>Спутники: 28</span>
+                <span>Год: 84 года</span>
+              </div>
+            </article>
+
+            <article class="planet-card">
+              <div class="planet-top">
+                <div class="planet-dot neptune"></div>
+                <div>
+                  <span>8-я от Солнца</span>
+                  <h3>Нептун</h3>
+                </div>
+              </div>
+              <p>
+                Самая дальняя планета с сильнейшими сверхзвуковыми ветрами в
+                Солнечной системе и глубоким синим цветом.
+              </p>
+              <div class="planet-meta">
+                <span>Спутники: 16</span>
+                <span>Год: 165 лет</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Контакты -->
+      <section id="contacts">
+        <div class="container">
+          <div class="section-header">
+            <h2>Контакты и связь</h2>
+            <p>
+              Записывайтесь на ближайший выезд, бронируйте телескоп или
+              задавайте вопросы координаторам клуба.
+            </p>
+          </div>
+
+          <div class="contacts-grid">
+            <div class="contact-card">
+              <h3>Электронная почта</h3>
+              <p>Для заявок на лекции, прокат и сотрудничества:</p>
+              <a href="mailto:hello@solar-planets.space" class="contact-link"
+                >hello@solar-planets.space</a
+              >
+            </div>
+
+            <div class="contact-card">
+              <h3>Телефон</h3>
+              <p>Ежедневно с 11:00 до 21:00 по вопросам выездов:</p>
+              <a href="tel:+79991234567" class="contact-link"
+                >+7 (999) 123-45-67</a
+              >
+            </div>
+
+            <div class="contact-card">
+              <h3>Telegram-канал</h3>
+              <p>Оперативные анонсы наблюдений по погоде и чат клуба:</p>
+              <a
+                href="https://t.me/orbita_astroclub"
+                target="_blank"
+                rel="noopener"
+                class="contact-link"
+                >@orbita_astroclub</a
+              >
+            </div>
+
+            <div class="contact-card">
+              <h3>Точка сбора и прокат</h3>
+              <p>Выдача телескопов и клубные лекции по пятницам:</p>
+              <span class="contact-link">ул. Звёздная, 14, павильон 3</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="#" class="logo">🪐 Орбита<span>.club</span></a>
+          <p>Клуб любителей астрономии и планетологии • 2026</p>
+        </div>
+        <div class="footer-contact">
+          <p>Вопросы по встречам и бронированию телескопов:</p>
+          <div class="footer-links">
+            <a href="mailto:hello@solar-planets.space"
+              >hello@solar-planets.space</a
+            >
+            <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+            <a
+              href="https://t.me/orbita_astroclub"
+              target="_blank"
+              rel="noopener"
+              >Telegram</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
